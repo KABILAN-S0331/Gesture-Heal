@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Patient Interface - GestureHeal AI Medical Sign Language Translator">
+    <title>Patient Interface - GestureHeal</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/patient.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="background-container">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <span class="logo-text">Gesture<span class="highlight">Heal</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="patient.html" class="nav-link active">Patient</a>
+                <a href="doctor.html" class="nav-link">Doctor</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Patient Interface -->
+    <main class="patient-container">
+        <div class="patient-header">
+            <h1 class="page-title">
+                <span class="gradient-text">Patient Interface</span>
+            </h1>
+            <p class="page-subtitle">Show your signs to communicate with your doctor</p>
+        </div>
+
+        <div class="patient-grid">
+            <!-- Camera Feed Section -->
+            <div class="camera-section glass-card">
+                <div class="section-header-inline">
+                    <h2 class="section-title-small">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" />
+                            <path d="M8 21h8" />
+                            <path d="M12 17v4" />
+                        </svg>
+                        Camera Feed
+                    </h2>
+                    <div class="camera-status">
+                        <div class="status-dot" id="cameraStatus"></div>
+                        <span id="cameraStatusText">Initializing...</span>
+                    </div>
+                </div>
+
+                <div class="camera-container">
+                    <video id="cameraVideo" autoplay playsinline></video>
+                    <canvas id="gestureCanvas"></canvas>
+
+                    <!-- Camera Permission Overlay -->
+                    <div class="camera-overlay" id="cameraOverlay">
+                        <div class="overlay-content">
+                            <div class="camera-icon-large">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                                    <path d="M8 21h8" />
+                                    <path d="M12 17v4" />
+                                </svg>
+                            </div>
+                            <h3>Camera Access Required</h3>
+                            <p>Please allow camera access to start sign language detection</p>
+                            <button class="btn btn-primary" id="enableCameraBtn">
+                                <span>Enable Camera</span>
+                                <span class="btn-glow"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hand Tracking Overlay -->
+                    <div class="hand-tracking-overlay" id="handTrackingOverlay">
+                        <div class="tracking-points"></div>
+                    </div>
+                </div>
+
+                <div class="camera-controls">
+                    <button class="control-btn" id="startScanBtn" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polygon points="10 8 16 12 10 16 10 8" />
+                        </svg>
+                        <span>Start Scan</span>
+                    </button>
+                    <button class="control-btn control-btn-secondary" id="stopScanBtn" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <rect x="9" y="9" width="6" height="6" />
+                        </svg>
+                        <span>Stop Scan</span>
+                    </button>
+                    <button class="control-btn control-btn-accent" id="sendToDoctorBtn" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13" />
+                            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                        </svg>
+                        <span>Send to Doctor</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Detection Results Section -->
+            <div class="results-section">
+                <!-- Detected Gesture Card -->
+                <div class="result-card glass-card">
+                    <h3 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                        </svg>
+                        Detected Gesture
+                    </h3>
+                    <div class="gesture-display">
+                        <div class="gesture-icon" id="gestureIcon">👋</div>
+                        <div class="gesture-name" id="gestureName">No gesture detected</div>
+                        <div class="gesture-confidence">
+                            <div class="confidence-label">Confidence</div>
+                            <div class="confidence-bar-container">
+                                <div class="confidence-bar-fill" id="confidenceBar"></div>
+                            </div>
+                            <div class="confidence-percentage" id="confidenceText">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Urgency Level Card -->
+                <div class="urgency-card glass-card">
+                    <h3 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <line x1="12" y1="9" x2="12" y2="13" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg>
+                        Urgency Level
+                    </h3>
+                    <div class="urgency-selector">
+                        <button class="urgency-btn urgency-low" data-level="low">
+                            <span class="urgency-dot"></span>
+                            <span>Low</span>
+                        </button>
+                        <button class="urgency-btn urgency-medium" data-level="medium">
+                            <span class="urgency-dot"></span>
+                            <span>Medium</span>
+                        </button>
+                        <button class="urgency-btn urgency-high active" data-level="high">
+                            <span class="urgency-dot"></span>
+                            <span>High</span>
+                        </button>
+                        <button class="urgency-btn urgency-critical" data-level="critical">
+                            <span class="urgency-dot"></span>
+                            <span>Critical</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions Card -->
+                <div class="actions-card glass-card">
+                    <h3 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                        Quick Symptoms
+                    </h3>
+                    <div class="quick-actions">
+                        <button class="action-btn" data-symptom="headache">
+                            <span class="symptom-icon">🤕</span>
+                            <span>Headache</span>
+                        </button>
+                        <button class="action-btn" data-symptom="stomach">
+                            <span class="symptom-icon">🤢</span>
+                            <span>Stomach Pain</span>
+                        </button>
+                        <button class="action-btn" data-symptom="fever">
+                            <span class="symptom-icon">🤒</span>
+                            <span>Fever</span>
+                        </button>
+                        <button class="action-btn" data-symptom="throat">
+                            <span class="symptom-icon">🤧</span>
+                            <span>Throat Infection</span>
+                        </button>
+                        <a href="medicines.html" class="action-btn medicine-btn">
+                            <span class="symptom-icon">💊</span>
+                            <span>Medicine Guide</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Detection History -->
+                <div class="history-card glass-card">
+                    <h3 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        Recent Detections
+                    </h3>
+                    <div class="history-list" id="historyList">
+                        <div class="history-empty">
+                            <p>No detections yet. Start scanning to begin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/particles.js"></script>
+    <script src="scripts/animations.js"></script>
+    <script src="scripts/camera.js"></script>
+    <script src="scripts/gestureDetection.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="GestureHeal - AI Medical Sign Language Translator for real-time communication between deaf patients and doctors">
+    <title>GestureHeal - AI Medical Sign Language Translator</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="background-container">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <span class="logo-text">Gesture<span class="highlight">Heal</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="patient.html" class="nav-link">Patient</a>
+                <a href="doctor.html" class="nav-link">Doctor</a>
+                <a href="medicines.html" class="nav-link">Medicines</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-icon">🏥</span>
+                <span>SDG 3 - Good Health and Well-Being</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line gradient-text">GestureHeal</span>
+                <span class="title-line">Where Hands Speak, Hearts Connect.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Real-time Indian Sign Language translation powered by AI,
+                enabling seamless communication between deaf patients and healthcare providers
+            </p>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number">6.3M+</div>
+                    <div class="stat-label">Deaf Indians</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">Misdiagnosis Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Real-time</div>
+                    <div class="stat-label">AI Translation</div>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="patient.html" class="btn btn-primary">
+                    <span class="btn-icon">👤</span>
+                    <span>Patient Interface</span>
+                    <span class="btn-glow"></span>
+                </a>
+                <a href="doctor.html" class="btn btn-secondary">
+                    <span class="btn-icon">👨‍⚕️</span>
+                    <span>Doctor Dashboard</span>
+                    <span class="btn-glow"></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-card glass-card">
+                <div class="card-header">
+                    <div class="status-indicator pulse"></div>
+                    <span>Live Detection</span>
+                </div>
+                <div class="visual-content">
+                    <div class="hand-illustration">
+                        <svg viewBox="0 0 200 200" class="hand-svg">
+                            <defs>
+                                <linearGradient id="handGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00f5ff;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <path class="hand-path"
+                                d="M100,150 L100,80 M100,80 L85,50 M100,80 L100,40 M100,80 L115,50 M100,80 L125,60"
+                                stroke="url(#handGradient)" stroke-width="8" stroke-linecap="round" fill="none" />
+                            <circle cx="100" cy="150" r="6" fill="#00f5ff" class="hand-point" />
+                            <circle cx="85" cy="50" r="6" fill="#00f5ff" class="hand-point" />
+                            <circle cx="100" cy="40" r="6" fill="#00f5ff" class="hand-point" />
+                            <circle cx="115" cy="50" r="6" fill="#00f5ff" class="hand-point" />
+                            <circle cx="125" cy="60" r="6" fill="#00f5ff" class="hand-point" />
+                        </svg>
+                    </div>
+                    <div class="detection-info">
+                        <div class="detected-sign">Detected: <span class="sign-text">HELLO</span></div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill"></div>
+                        </div>
+                        <div class="confidence-text">Confidence: 94%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="section-header">
+            <h2 class="section-title">Powered by <span class="gradient-text">Advanced AI</span></h2>
+            <p class="section-subtitle">Cutting-edge technology for seamless healthcare communication</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <path d="M8 21h8" />
+                        <path d="M12 17v4" />
+                    </svg>
+                </div>
+                <h3 class="feature-title">Real-time Detection</h3>
+                <p class="feature-description">AI-powered gesture recognition using MediaPipe Hands and TensorFlow Lite
+                    for instant translation</p>
+            </div>
+
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                        <line x1="12" y1="19" x2="12" y2="23" />
+                        <line x1="8" y1="23" x2="16" y2="23" />
+                    </svg>
+                </div>
+                <h3 class="feature-title">Voice Input</h3>
+                <p class="feature-description">Doctors can respond using voice commands, automatically converted to sign
+                    language</p>
+            </div>
+
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </div>
+                <h3 class="feature-title">3D Avatar Response</h3>
+                <p class="feature-description">Animated avatar demonstrates sign language responses in real-time for
+                    patient understanding</p>
+            </div>
+
+            <div class="feature-card glass-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                    </svg>
+                </div>
+                <h3 class="feature-title">Emergency Alerts</h3>
+                <p class="feature-description">Urgency detection system prioritizes critical medical signs for immediate
+                    attention</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-content glass-card">
+            <div class="about-header">
+                <h2 class="section-title">About <span class="gradient-text">GestureHeal</span></h2>
+                <div class="sdg-badge">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Sustainable_Development_Goal_3.png/300px-Sustainable_Development_Goal_3.png"
+                        alt="SDG 3" class="sdg-image">
+                </div>
+            </div>
+            <div class="about-details">
+                <div class="detail-item">
+                    <strong>Created by:</strong> Core Z
+                </div>
+                <div class="detail-item">
+                    <strong>Mission:</strong> Eliminating communication barriers in healthcare for the deaf community
+                    through AI-powered Indian Sign Language translation
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 GestureHeal - Core Z Team | Saveetha Engineering College</p>
+            <p class="footer-tagline">Breaking barriers, building bridges in healthcare</p>
+        </div>
+    </footer>
+
+    <script src="scripts/particles.js"></script>
+    <script src="scripts/animations.js"></script>
+</body>
+
+</html>

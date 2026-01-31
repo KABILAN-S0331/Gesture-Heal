@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Doctor Dashboard - GestureHeal AI Medical Sign Language Translator">
+    <title>Doctor Dashboard - GestureHeal</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/doctor.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="background-container">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <span class="logo-text">Gesture<span class="highlight">Heal</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="patient.html" class="nav-link">Patient</a>
+                <a href="doctor.html" class="nav-link active">Doctor</a>
+                <a href="medicines.html" class="nav-link">Medicines</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Doctor Dashboard -->
+    <main class="doctor-container">
+        <div class="doctor-header">
+            <div>
+                <h1 class="page-title">
+                    <span class="gradient-text">Doctor Dashboard</span>
+                </h1>
+                <p class="page-subtitle">Monitor and respond to patient alerts in real-time</p>
+            </div>
+            <div class="doctor-stats">
+                <div class="stat-mini">
+                    <div class="stat-mini-value" id="activeAlerts">0</div>
+                    <div class="stat-mini-label">Active Alerts</div>
+                </div>
+                <div class="stat-mini">
+                    <div class="stat-mini-value" id="criticalCount">0</div>
+                    <div class="stat-mini-label">Critical</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="doctor-grid">
+            <!-- Patient Alerts Section -->
+            <div class="alerts-section">
+                <div class="section-header-inline">
+                    <h2 class="section-title-small">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <line x1="12" y1="9" x2="12" y2="13" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg>
+                        Patient Alerts
+                    </h2>
+                    <button class="refresh-btn" id="refreshAlertsBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10" />
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                        </svg>
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="alerts-list" id="alertsList">
+                    <div class="alerts-empty">
+                        <div class="empty-icon">📭</div>
+                        <p>No patient alerts at the moment</p>
+                        <p class="empty-hint">Alerts will appear here when patients send their signs</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Response Panel -->
+            <div class="response-section">
+                <!-- Voice Input Card -->
+                <div class="voice-card glass-card">
+                    <h3 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                            <line x1="12" y1="19" x2="12" y2="23" />
+                            <line x1="8" y1="23" x2="16" y2="23" />
+                        </svg>
+                        Voice Input
+                    </h3>
+
+                    <div class="voice-visualizer" id="voiceVisualizer">
+                        <div class="voice-wave">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="voice-controls">
+                        <button class="voice-btn" id="voiceBtn">
+                            <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                <line x1="12" y1="19" x2="12" y2="23" />
+                                <line x1="8" y1="23" x2="16" y2="23" />
+                            </svg>
+                            <span id="voiceBtnText">Start Speaking</span>
+                        </button>
+                    </div>
+
+                    <div class="voice-transcript">
+                        <div class="transcript-label">Transcript:</div>
+                        <div class="transcript-text" id="transcriptText">Your speech will appear here...</div>
+                    </div>
+
+                    <div class="language-selector">
+                        <label>Language:</label>
+                        <select id="languageSelect">
+                            <option value="en-US">English</option>
+                            <option value="hi-IN">Hindi</option>
+                            <option value="ta-IN">Tamil</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Avatar Response Card -->
+                <div class="avatar-card glass-card">
+                    <h3 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        Avatar Response
+                    </h3>
+
+                    <div class="avatar-container" id="avatarContainer">
+                        <div class="avatar-display">
+                            <div class="avatar-figure">
+                                <div class="avatar-head">
+                                    <div class="avatar-face">
+                                        <div class="avatar-eye"></div>
+                                        <div class="avatar-eye"></div>
+                                        <div class="avatar-mouth"></div>
+                                    </div>
+                                </div>
+                                <div class="avatar-body">
+                                    <div class="avatar-arm avatar-arm-left" id="avatarArmLeft">
+                                        <div class="avatar-hand"></div>
+                                    </div>
+                                    <div class="avatar-torso"></div>
+                                    <div class="avatar-arm avatar-arm-right" id="avatarArmRight">
+                                        <div class="avatar-hand"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="avatar-status">
+                            <div class="status-indicator" id="avatarStatus"></div>
+                            <span id="avatarStatusText">Ready</span>
+                        </div>
+                    </div>
+
+                    <div class="avatar-controls">
+                        <button class="control-btn control-btn-secondary" id="convertToSignBtn" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="16 18 22 12 16 6" />
+                                <polyline points="8 6 2 12 8 18" />
+                            </svg>
+                            <span>Convert to Sign Language</span>
+                        </button>
+                        <button class="control-btn control-btn-accent" id="sendResponseBtn" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13" />
+                                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                            </svg>
+                            <span>Send to Patient</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Response Templates -->
+                <div class="templates-card glass-card">
+                    <h3 class="card-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg>
+                        Quick Response Templates
+                    </h3>
+                    <div class="template-list">
+                        <button class="template-btn" data-response="Please describe your symptoms in detail">
+                            📋 Describe symptoms
+                        </button>
+                        <button class="template-btn" data-response="How long have you been experiencing this?">
+                            ⏱️ Duration
+                        </button>
+                        <button class="template-btn" data-response="On a scale of 1 to 10, how severe is the pain?">
+                            📊 Pain scale
+                        </button>
+                        <button class="template-btn" data-response="Take this medication twice daily">
+                            💊 Medication
+                        </button>
+                        <button class="template-btn" data-response="Please rest and drink plenty of water">
+                            💧 Rest & hydration
+                        </button>
+                        <button class="template-btn" data-response="We need to run some tests">
+                            🔬 Tests needed
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/particles.js"></script>
+    <script src="scripts/animations.js"></script>
+    <script src="scripts/doctorAlerts.js"></script>
+    <script src="scripts/voiceInput.js"></script>
+    <script src="scripts/avatarController.js"></script>
+</body>
+
+</html>

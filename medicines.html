@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Medicine Guide - GestureHeal">
+    <title>Medicine Guide - GestureHeal</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/medicines.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="background-container">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <span class="logo-text">Gesture<span class="highlight">Heal</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="patient.html" class="nav-link">Patient</a>
+                <a href="doctor.html" class="nav-link">Doctor</a>
+                <a href="medicines.html" class="nav-link active">Medicines</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Medicine Guide -->
+    <main class="medicine-container">
+        <div class="medicine-header">
+            <h1 class="page-title">
+                <span class="gradient-text">Medicine Guide</span>
+            </h1>
+            <p class="page-subtitle">Common medicines for everyday health problems</p>
+            <div class="warning-banner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <span>Always consult a doctor before taking any medication. This is for informational purposes
+                    only.</span>
+            </div>
+        </div>
+
+        <div class="medicine-grid">
+            <!-- Headache / Body Pain -->
+            <div class="medicine-card glass-card">
+                <div class="card-header">
+                    <div class="symptom-badge headache">
+                        <span class="symptom-icon">🤕</span>
+                        <span>Headache / Body Pain</span>
+                    </div>
+                </div>
+
+                <div class="medicine-content">
+                    <div class="medicine-section">
+                        <h3>Common Medicines:</h3>
+                        <div class="medicine-list">
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Paracetamol</div>
+                                <div class="medicine-brands">(Calpol, Crocin)</div>
+                            </div>
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Ibuprofen</div>
+                                <div class="medicine-brands">(Brufen)</div>
+                                <div class="medicine-note">⚠️ Avoid if stomach pain / ulcers</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="usage-section">
+                        <div class="usage-item">
+                            <strong>👉 Use when:</strong> Headache, mild body pain, fever
+                        </div>
+                        <div class="warning-item">
+                            <strong>⚠️ Warning:</strong> Don't take more than recommended dose
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fever -->
+            <div class="medicine-card glass-card">
+                <div class="card-header">
+                    <div class="symptom-badge fever">
+                        <span class="symptom-icon">🤒</span>
+                        <span>Fever</span>
+                    </div>
+                </div>
+
+                <div class="medicine-content">
+                    <div class="medicine-section">
+                        <h3>Best & Safest:</h3>
+                        <div class="medicine-list">
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Paracetamol</div>
+                                <div class="medicine-brands">(Calpol / Crocin)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="usage-section">
+                        <div class="usage-item">
+                            <strong>👉 Important:</strong> Drink plenty of water
+                        </div>
+                        <div class="warning-item">
+                            <strong>⚠️ Warning:</strong> If fever lasts more than 2–3 days, see a doctor
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stomach Problems -->
+            <div class="medicine-card glass-card large-card">
+                <div class="card-header">
+                    <div class="symptom-badge stomach">
+                        <span class="symptom-icon">🤢</span>
+                        <span>Stomach Problems</span>
+                    </div>
+                </div>
+
+                <div class="medicine-content">
+                    <div class="subsection">
+                        <h4>🔹 Acidity / Gas</h4>
+                        <div class="medicine-list">
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Eno</div>
+                            </div>
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Gelusil</div>
+                            </div>
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Digene</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>🔹 Stomach Pain / Cramps</h4>
+                        <div class="medicine-list">
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Meftal-Spas</div>
+                            </div>
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Buscopan</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>🔹 Loose Motion (Diarrhea)</h4>
+                        <div class="medicine-list">
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 ORS</div>
+                                <div class="medicine-note">Very important!</div>
+                            </div>
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Loperamide</div>
+                                <div class="medicine-note">Only if needed</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="usage-section">
+                        <div class="warning-item critical">
+                            <strong>⚠️ Emergency:</strong> If severe pain or blood in stool → see doctor immediately
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Throat Infection / Cold / Cough -->
+            <div class="medicine-card glass-card large-card">
+                <div class="card-header">
+                    <div class="symptom-badge throat">
+                        <span class="symptom-icon">🤧</span>
+                        <span>Throat Infection / Cold / Cough</span>
+                    </div>
+                </div>
+
+                <div class="medicine-content">
+                    <div class="subsection">
+                        <h4>🔹 Sore Throat</h4>
+                        <div class="medicine-list">
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Vicks Lozenges</div>
+                            </div>
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Betadine Gargle</div>
+                                <div class="medicine-note">Use with warm water</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>🔹 Cold / Running Nose</h4>
+                        <div class="medicine-list">
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Cetirizine</div>
+                            </div>
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Levocetirizine</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>🔹 Cough</h4>
+                        <div class="medicine-list">
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Benadryl</div>
+                            </div>
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Corex</div>
+                                <div class="medicine-note">Can cause drowsiness</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="usage-section">
+                        <div class="warning-item critical">
+                            <strong>⚠️ Important:</strong> Do NOT take antibiotics without doctor advice
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Basic Body Problems -->
+            <div class="medicine-card glass-card">
+                <div class="card-header">
+                    <div class="symptom-badge general">
+                        <span class="symptom-icon">🤕</span>
+                        <span>Basic Body Problems</span>
+                    </div>
+                </div>
+
+                <div class="medicine-content">
+                    <div class="subsection">
+                        <h4>🔹 Vomiting / Nausea</h4>
+                        <div class="medicine-list">
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Ondem</div>
+                            </div>
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Domperidone</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>🔹 Weakness</h4>
+                        <div class="medicine-list">
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 ORS</div>
+                            </div>
+                            <div class="medicine-item">
+                                <div class="medicine-name">💊 Multivitamins</div>
+                                <div class="medicine-brands">(B-complex)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Important Notes -->
+        <div class="important-notes glass-card">
+            <h2>⚕️ Important Safety Guidelines</h2>
+            <div class="notes-grid">
+                <div class="note-item">
+                    <div class="note-icon">📋</div>
+                    <div class="note-content">
+                        <strong>Read Instructions</strong>
+                        <p>Always read the medicine label and follow dosage instructions</p>
+                    </div>
+                </div>
+                <div class="note-item">
+                    <div class="note-icon">👨‍⚕️</div>
+                    <div class="note-content">
+                        <strong>Consult Doctor</strong>
+                        <p>If symptoms persist for more than 2-3 days, consult a doctor</p>
+                    </div>
+                </div>
+                <div class="note-item">
+                    <div class="note-icon">🚫</div>
+                    <div class="note-content">
+                        <strong>No Self-Medication</strong>
+                        <p>Never take antibiotics without doctor's prescription</p>
+                    </div>
+                </div>
+                <div class="note-item">
+                    <div class="note-icon">⏰</div>
+                    <div class="note-content">
+                        <strong>Follow Timing</strong>
+                        <p>Take medicines at the prescribed times for best results</p>
+                    </div>
+                </div>
+                <div class="note-item">
+                    <div class="note-icon">💧</div>
+                    <div class="note-content">
+                        <strong>Stay Hydrated</strong>
+                        <p>Drink plenty of water, especially during fever or stomach issues</p>
+                    </div>
+                </div>
+                <div class="note-item">
+                    <div class="note-icon">🆘</div>
+                    <div class="note-content">
+                        <strong>Emergency Signs</strong>
+                        <p>Severe pain, blood, difficulty breathing → seek immediate medical help</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/particles.js"></script>
+    <script src="scripts/animations.js"></script>
+</body>
+
+</html>
